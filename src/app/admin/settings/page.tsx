@@ -24,12 +24,6 @@ export default async function SettingsAdmin() {
           <Field label="Location" name="location" defaultValue={s.location} />
           <Field label="Email" name="email" type="email" defaultValue={s.email} />
         </div>
-        <Field
-          label="Résumé PDF path or URL"
-          name="resumeUrl"
-          defaultValue={s.resumeUrl}
-          placeholder="/resume.pdf"
-        />
         <div className="grid gap-4 sm:grid-cols-3">
           <Field label="GitHub URL" name="github" defaultValue={s.socials.github} />
           <Field label="LinkedIn URL" name="linkedin" defaultValue={s.socials.linkedin} />

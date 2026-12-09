@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getSettings } from "@/lib/content";
+import { portfolioIntro, site as sampleSite } from "@/lib/data";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -20,10 +21,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const site = await getSettings();
   return {
     title: {
-      default: `${site.name} — ${site.role}`,
+      default: site.role && site.role !== sampleSite.role ? `${site.name} — ${site.role}` : site.name,
       template: `%s · ${site.name}`,
     },
-    description: site.tagline,
+    description: site.tagline === sampleSite.tagline ? portfolioIntro : site.tagline,
   };
 }
 
@@ -39,8 +40,9 @@ export default async function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar name={site.name} />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
         <Footer
           name={site.name}
           github={site.socials.github}

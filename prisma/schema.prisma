@@ -101,3 +101,31 @@ model ContactMethod {
   icon  String @default("mail") // mail | linkedin | github | location
   order Int    @default(0)
 }
+
+enum ContactMessageStatus {
+  NEW
+  READ
+  ARCHIVED
+}
+
+enum ContactNotificationStatus {
+  NOT_CONFIGURED
+  PENDING
+  ACCEPTED
+  FAILED
+}
+
+/// Private submissions from the public contact form.
+model ContactMessage {
+  id                 String                    @id @db.Uuid
+  name               String
+  email              String
+  message            String                    @db.Text
+  createdAt          DateTime                  @default(now())
+  status             ContactMessageStatus      @default(NEW)
+  notificationStatus ContactNotificationStatus @default(NOT_CONFIGURED)
+
+  @@index([createdAt])
+  @@index([email, createdAt])
+  @@index([status, createdAt])
+}
