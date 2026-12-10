@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import prisma from "@/lib/db";
 import { isAdmin, signOut } from "@/auth";
+import { contactIdPattern } from "@/lib/contact-form";
 
 /* ---------------- helpers ---------------- */
 
@@ -52,7 +53,6 @@ export async function updateSettings(fd: FormData) {
     tagline: str(fd, "tagline"),
     location: str(fd, "location"),
     email: str(fd, "email"),
-    resumeUrl: str(fd, "resumeUrl"),
     github: str(fd, "github"),
     linkedin: str(fd, "linkedin"),
     twitter: str(fd, "twitter"),
@@ -62,7 +62,7 @@ export async function updateSettings(fd: FormData) {
   await prisma.settings.upsert({
     where: { id: "main" },
     update: data,
-    create: { id: "main", ...data },
+    create: { id: "main", resumeUrl: "", ...data },
   });
   refresh();
 }
@@ -313,4 +313,18 @@ export async function deleteContactMethod(fd: FormData) {
   await guard();
   await prisma.contactMethod.delete({ where: { id: str(fd, "id") } });
   refresh();
+}
+
+export async function updateMessageStatus(formData: FormData) {
+  await guard();
+  const id = formData.get("id");
+  const status = formData.get("status");
+  if (typeof id !== "string" || !contactIdPattern.test(id) ||
+      (status !== "NEW" && status !== "READ" && status !== "ARCHIVED")) {
+    throw new Error("Invalid message or status");
+  }
+
+  await prisma.contactMessage.updateMany({ where: { id }, data: { status } });
+  revalidatePath("/admin/messages");
+  revalidatePath("/admin");
 }

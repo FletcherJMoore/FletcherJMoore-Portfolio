@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 const base =
-  "w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-ink-2)] px-3 py-2 text-sm outline-none transition-colors placeholder:text-[var(--color-muted)] focus:border-[var(--color-violet)]";
+  "w-full rounded-md border border-[var(--field-rule)] bg-[var(--surface)] px-3 py-2 text-sm placeholder:text-[var(--muted)] focus:border-[var(--accent)]";
 
 export function Field({
   label,
@@ -54,7 +54,7 @@ export function Area({
     <label className="block">
       <span className="mb-1 block text-xs font-medium text-[var(--color-muted)]">
         {label}
-        {hint && <span className="ml-2 opacity-70">{hint}</span>}
+        {hint && <span className="ml-2">{hint}</span>}
       </span>
       <textarea
         name={name}
@@ -98,7 +98,7 @@ export function SaveButton({ children = "Save" }: { children?: ReactNode }) {
   return (
     <button
       type="submit"
-      className="rounded-lg bg-gradient-to-r from-[var(--color-violet-bright)] to-[var(--color-magenta)] px-4 py-2 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
+      className="button button-primary"
     >
       {children}
     </button>
@@ -109,7 +109,7 @@ export function DeleteButton() {
   return (
     <button
       type="submit"
-      className="rounded-lg border border-[var(--color-border)] px-4 py-2 text-sm font-semibold text-[var(--color-muted)] transition-colors hover:border-red-500/60 hover:text-red-400"
+      className="button admin-secondary admin-danger"
     >
       Delete
     </button>

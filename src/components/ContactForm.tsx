@@ -1,99 +1,67 @@
 "use client";
 
-import { useState } from "react";
+import { useActionState } from "react";
+import { submitContact } from "@/app/contact/actions";
+import { contactLimits, type ContactFormState } from "@/lib/contact-form";
 
-/*
-  This form opens the visitor's email client with a pre-filled message
-  addressed to you — it works with zero backend setup.
-
-  Want messages to send without leaving the page? Swap the handleSubmit
-  body for a fetch() to a service like Formspree, or a Next.js API route
-  backed by Resend. See /src/app/contact/page.tsx notes.
-*/
-
-export default function ContactForm({ email }: { email: string }) {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
-
-  function update(
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  }
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
-    const body = encodeURIComponent(
-      `${form.message}\n\n— ${form.name}\n${form.email}`
-    );
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-    setSent(true);
-  }
-
-  const field =
-    "w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-ink-2)] px-4 py-3 text-sm outline-none transition-colors placeholder:text-[var(--color-muted)] focus:border-[var(--color-violet)]";
+export default function ContactForm({ submissionId }: { submissionId: string }) {
+  const initialState: ContactFormState = { id: submissionId, status: "idle" };
+  const [state, action, pending] = useActionState(submitContact, initialState, "/contact");
 
   return (
-    <form onSubmit={handleSubmit} className="card space-y-4 p-6 sm:p-8">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="name" className="mb-1.5 block text-sm font-medium">
-            Name
-          </label>
-          <input
-            id="name"
-            name="name"
-            required
-            value={form.name}
-            onChange={update}
-            placeholder="Jane Doe"
-            className={field}
-          />
+    <>
+      <form key={state.id} action={action} className="contact-form" aria-busy={pending}>
+        <input type="hidden" name="submissionId" value={state.id} />
+        <div hidden>
+          <label htmlFor="contact-website">Leave this field empty</label>
+          <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
+        </div>
+        <div className="contact-fields">
+          <div>
+            <label htmlFor="name">Name</label>
+            <input
+              id="name"
+              name="name"
+              required
+              readOnly={pending}
+              maxLength={contactLimits.name}
+              defaultValue={state.values?.name}
+              autoComplete="name"
+            />
+          </div>
+          <div>
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              readOnly={pending}
+              maxLength={contactLimits.email}
+              defaultValue={state.values?.email}
+              autoComplete="email"
+            />
+          </div>
         </div>
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-sm font-medium">
-            Email
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
+          <label htmlFor="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
             required
-            value={form.email}
-            onChange={update}
-            placeholder="jane@example.com"
-            className={field}
+            rows={5}
+            readOnly={pending}
+            maxLength={contactLimits.message}
+            defaultValue={state.values?.message}
           />
         </div>
+        <button type="submit" className="button button-primary" disabled={pending}>
+          {pending ? "Sending…" : "Send message"}
+        </button>
+      </form>
+      <div role="status" className="body-copy mt-3 empty:mt-0">
+        {state.feedback}
       </div>
-      <div>
-        <label htmlFor="message" className="mb-1.5 block text-sm font-medium">
-          Message
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          required
-          rows={5}
-          value={form.message}
-          onChange={update}
-          placeholder="Tell me a bit about what's on your mind…"
-          className={`${field} resize-y`}
-        />
-      </div>
-      <button
-        type="submit"
-        className="w-full rounded-full bg-gradient-to-r from-[var(--color-violet-bright)] to-[var(--color-magenta)] px-6 py-3 text-sm font-semibold text-white shadow-[var(--shadow-glow)] transition-transform hover:scale-[1.02]"
-      >
-        Send message
-      </button>
-      {sent && (
-        <p className="text-center text-sm text-[var(--color-lime)]">
-          Your email app should have opened with the message ready to send. If
-          not, email me directly at {email}.
-        </p>
-      )}
-    </form>
+    </>
   );
 }

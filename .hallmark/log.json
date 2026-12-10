@@ -1,0 +1,33 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "work index",
+  "theme": "custom cobalt field",
+  "axes": [
+   "warm paper",
+   "cobalt",
+   "architectural photo",
+   "ruled editorial rows"
+  ],
+  "hero": "Stage",
+  "nav": "edge-aligned routes",
+  "footer": "credits and contact links",
+  "imagery": "generated editorial architecture, used as decorative art",
+  "photos": [],
+  "entry": "view work",
+  "fingerprint": "cobalt photograph with navigable inset work index",
+  "sections": [
+   "hero",
+   "portfolio links",
+   "background",
+   "contact",
+   "footer"
+  ],
+  "signature": "work index inset in a cobalt architectural photograph",
+  "waived": [],
+  "prompt": "Redesign Fletcher Moore’s existing professional portfolio for potential clients while preserving its pages and content.",
+  "date": "2026-12-09"
+ }
+]

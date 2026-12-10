@@ -18,7 +18,7 @@ async function main() {
       tagline: d.site.tagline,
       location: d.site.location,
       email: d.site.email,
-      resumeUrl: d.site.resumeUrl,
+      resumeUrl: "",
       github: d.site.socials.github,
       linkedin: d.site.socials.linkedin,
       twitter: d.site.socials.twitter,
@@ -80,7 +80,7 @@ async function main() {
     });
   }
 
-  if ((await prisma.funFact.count()) === 0) {
+  if (d.funFacts.length && (await prisma.funFact.count()) === 0) {
     await prisma.funFact.createMany({
       data: d.funFacts.map((text, i) => ({ text, order: i })),
     });

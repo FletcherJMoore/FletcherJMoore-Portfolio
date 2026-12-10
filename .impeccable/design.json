@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T16:27:48.718291+00:00",
+  "title": "Design System: Fletcher Moore Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "tonalRamp": [
+          "oklch(15% 0.075 265.4)",
+          "oklch(25% 0.123 265.4)",
+          "oklch(36% 0.176 265.4)",
+          "oklch(48% 0.220 265.4)",
+          "oklch(60% 0.204 265.4)",
+          "oklch(72% 0.143 265.4)",
+          "oklch(84% 0.081 265.4)",
+          "oklch(95% 0.031 265.4)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Deep Cobalt",
+        "tonalRamp": [
+          "oklch(15% 0.063 265.5)",
+          "oklch(25% 0.104 265.5)",
+          "oklch(36% 0.148 265.5)",
+          "oklch(48% 0.185 265.5)",
+          "oklch(60% 0.172 265.5)",
+          "oklch(72% 0.120 265.5)",
+          "oklch(84% 0.068 265.5)",
+          "oklch(95% 0.026 265.5)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Pale Cobalt",
+        "tonalRamp": [
+          "oklch(15% 0.008 272.1)",
+          "oklch(25% 0.012 272.1)",
+          "oklch(36% 0.018 272.1)",
+          "oklch(48% 0.022 272.1)",
+          "oklch(60% 0.021 272.1)",
+          "oklch(72% 0.014 272.1)",
+          "oklch(84% 0.008 272.1)",
+          "oklch(95% 0.003 272.1)"
+        ]
+      },
+      "inverse": {
+        "role": "primary",
+        "displayName": "Cool White",
+        "tonalRamp": [
+          "oklch(15% 0.002 277.2)",
+          "oklch(25% 0.004 277.2)",
+          "oklch(36% 0.005 277.2)",
+          "oklch(48% 0.007 277.2)",
+          "oklch(60% 0.006 277.2)",
+          "oklch(72% 0.004 277.2)",
+          "oklch(84% 0.002 277.2)",
+          "oklch(95% 0.001 277.2)"
+        ]
+      },
+      "inverse-muted": {
+        "role": "primary",
+        "displayName": "Pale Blue",
+        "tonalRamp": [
+          "oklch(15% 0.013 273.0)",
+          "oklch(25% 0.022 273.0)",
+          "oklch(36% 0.031 273.0)",
+          "oklch(48% 0.039 273.0)",
+          "oklch(60% 0.036 273.0)",
+          "oklch(72% 0.025 273.0)",
+          "oklch(84% 0.014 273.0)",
+          "oklch(95% 0.005 273.0)"
+        ]
+      },
+      "art-ground": {
+        "role": "primary",
+        "displayName": "Ultramarine",
+        "tonalRamp": [
+          "oklch(15% 0.044 265.0)",
+          "oklch(25% 0.072 265.0)",
+          "oklch(36% 0.103 265.0)",
+          "oklch(48% 0.129 265.0)",
+          "oklch(60% 0.120 265.0)",
+          "oklch(72% 0.084 265.0)",
+          "oklch(84% 0.048 265.0)",
+          "oklch(95% 0.018 265.0)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "tonalRamp": [
+          "oklch(15% 0.002 106.5)",
+          "oklch(25% 0.004 106.5)",
+          "oklch(36% 0.005 106.5)",
+          "oklch(48% 0.007 106.5)",
+          "oklch(60% 0.006 106.5)",
+          "oklch(72% 0.004 106.5)",
+          "oklch(84% 0.002 106.5)",
+          "oklch(95% 0.001 106.5)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Near-white Paper",
+        "tonalRamp": [
+          "oklch(15% 0.002 95.1)",
+          "oklch(25% 0.003 95.1)",
+          "oklch(36% 0.004 95.1)",
+          "oklch(48% 0.005 95.1)",
+          "oklch(60% 0.005 95.1)",
+          "oklch(72% 0.003 95.1)",
+          "oklch(84% 0.002 95.1)",
+          "oklch(95% 0.001 95.1)"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Shaded Paper",
+        "tonalRamp": [
+          "oklch(15% 0.003 113.2)",
+          "oklch(25% 0.005 113.2)",
+          "oklch(36% 0.007 113.2)",
+          "oklch(48% 0.009 113.2)",
+          "oklch(60% 0.009 113.2)",
+          "oklch(72% 0.006 113.2)",
+          "oklch(84% 0.003 113.2)",
+          "oklch(95% 0.001 113.2)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "tonalRamp": [
+          "oklch(15% 0.004 243.5)",
+          "oklch(25% 0.007 243.5)",
+          "oklch(36% 0.011 243.5)",
+          "oklch(48% 0.013 243.5)",
+          "oklch(60% 0.012 243.5)",
+          "oklch(72% 0.009 243.5)",
+          "oklch(84% 0.005 243.5)",
+          "oklch(95% 0.002 243.5)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "tonalRamp": [
+          "oklch(15% 0.006 235.7)",
+          "oklch(25% 0.010 235.7)",
+          "oklch(36% 0.014 235.7)",
+          "oklch(48% 0.018 235.7)",
+          "oklch(60% 0.017 235.7)",
+          "oklch(72% 0.012 235.7)",
+          "oklch(84% 0.007 235.7)",
+          "oklch(95% 0.003 235.7)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Paper Rule",
+        "tonalRamp": [
+          "oklch(15% 0.002 153.8)",
+          "oklch(25% 0.003 153.8)",
+          "oklch(36% 0.005 153.8)",
+          "oklch(48% 0.006 153.8)",
+          "oklch(60% 0.006 153.8)",
+          "oklch(72% 0.004 153.8)",
+          "oklch(84% 0.002 153.8)",
+          "oklch(95% 0.001 153.8)"
+        ]
+      },
+      "field-rule": {
+        "role": "neutral",
+        "displayName": "Field Rule",
+        "tonalRamp": [
+          "oklch(15% 0.005 208.7)",
+          "oklch(25% 0.008 208.7)",
+          "oklch(36% 0.011 208.7)",
+          "oklch(48% 0.014 208.7)",
+          "oklch(60% 0.013 208.7)",
+          "oklch(72% 0.009 208.7)",
+          "oklch(84% 0.005 208.7)",
+          "oklch(95% 0.002 208.7)"
+        ]
+      },
+      "index-rule": {
+        "role": "neutral",
+        "displayName": "Cool Rule",
+        "tonalRamp": [
+          "oklch(15% 0.006 267.8)",
+          "oklch(25% 0.010 267.8)",
+          "oklch(36% 0.014 267.8)",
+          "oklch(48% 0.017 267.8)",
+          "oklch(60% 0.016 267.8)",
+          "oklch(72% 0.011 267.8)",
+          "oklch(84% 0.006 267.8)",
+          "oklch(95% 0.002 267.8)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Homepage name and primary page heading."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project, career, and hobby item names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and introductions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navigation and compact supporting labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-index",
+        "value": "0 18px 38px -20px rgb(11 23 57 / 60%)",
+        "purpose": "Separates the work index from the hero photograph."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "Button state transitions."
+      },
+      {
+        "name": "index-arrow",
+        "value": "spring(450 stiffness, 34 damping)",
+        "purpose": "Small arrow translation on hover and keyboard focus."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "760px"
+      },
+      {
+        "name": "compact",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on paper.",
+      "html": "<button class=\"ds-button\" type=\"button\">View my work</button>",
+      "css": ".ds-button{display:inline-flex;min-height:3.125rem;align-items:center;gap:1rem;padding:.7rem 1rem;border:1px solid transparent;border-radius:var(--radius,.375rem);font:650 .9rem/1.35 var(--font-ui,Inter,Arial,sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(.22,1,.36,1));}@media (prefers-reduced-motion:reduce){.ds-button{transition:none;}}.ds-button{background:var(--accent,#193fcc);color:var(--inverse,#f9faff);}.ds-button:hover,.ds-button:active{background:var(--accent-hover,#102d9f);}.ds-button:focus-visible{outline:2px solid var(--accent,#193fcc);outline-offset:4px;}"
+    },
+    {
+      "name": "Inverse button",
+      "kind": "button",
+      "refersTo": "button-inverse",
+      "description": "The main action on a cobalt panel.",
+      "html": "<div class=\"ds-panel\"><button class=\"ds-button\" type=\"button\">Get in touch</button></div>",
+      "css": ".ds-button{display:inline-flex;min-height:3.125rem;align-items:center;gap:1rem;padding:.7rem 1rem;border:1px solid transparent;border-radius:var(--radius,.375rem);font:650 .9rem/1.35 var(--font-ui,Inter,Arial,sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(.22,1,.36,1));}@media (prefers-reduced-motion:reduce){.ds-button{transition:none;}}.ds-panel{background:var(--accent,#193fcc);padding:1rem;}.ds-button{background:var(--inverse,#f9faff);color:var(--accent-hover,#102d9f);}.ds-button:hover,.ds-button:active{background:var(--inverse-muted,#dbe3ff);}.ds-button:focus-visible{outline:2px solid var(--inverse,#f9faff);outline-offset:4px;}"
+    },
+    {
+      "name": "Contact field",
+      "kind": "input",
+      "refersTo": "contact-field",
+      "description": "A single-line field with a visible label and keyboard focus.",
+      "html": "<label class=\"ds-label\" for=\"ds-contact-name\">Name</label><input class=\"ds-input\" id=\"ds-contact-name\" autocomplete=\"name\" placeholder=\"Jane Doe\">",
+      "css": ".ds-label{display:block;margin-bottom:.35rem;color:var(--text,#171d22);font:650 .9rem/1.55 var(--font-ui,Inter,Arial,sans-serif);}.ds-input{width:100%;max-width:22rem;padding:.65rem .75rem;border:1px solid var(--field-rule,#7d898b);border-radius:var(--radius,.375rem);background:var(--surface,#fffefa);color:var(--text,#171d22);font:1rem/1.55 var(--font-ui,Inter,Arial,sans-serif);caret-color:var(--accent,#193fcc);}.ds-input::placeholder{color:var(--muted,#505b62);opacity:1;}.ds-input:focus-visible{outline:2px solid var(--accent,#193fcc);outline-offset:4px;}"
+    },
+    {
+      "name": "Main navigation",
+      "kind": "nav",
+      "description": "A cobalt rule identifies the current route.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#home\" aria-current=\"page\">Home</a><a href=\"#work\">Work</a><a href=\"#personal\">Personal</a></nav>",
+      "css": ".ds-nav{display:flex;gap:1rem;}.ds-nav a{display:inline-flex;min-height:2.75rem;align-items:center;position:relative;color:var(--muted,#505b62);font:550 .875rem/1.55 var(--font-ui,Inter,Arial,sans-serif);text-decoration:none;}.ds-nav a:hover,.ds-nav a[aria-current=\"page\"]{color:var(--text,#171d22);}.ds-nav a[aria-current=\"page\"]::after{content:\"\";position:absolute;inset:auto 0 .36rem;height:2px;background:var(--accent,#193fcc);}.ds-nav a:focus-visible{outline:2px solid var(--accent,#193fcc);outline-offset:4px;}"
+    },
+    {
+      "name": "Skill tag",
+      "kind": "chip",
+      "refersTo": "skill-tag",
+      "description": "A short, noninteractive skill label.",
+      "html": "<span class=\"ds-tag\">TypeScript</span>",
+      "css": ".ds-tag{display:inline-block;padding:.26rem .55rem;border:1px solid var(--rule,#d4d8d5);border-radius:var(--radius,.375rem);color:var(--muted,#505b62);font:.8125rem/1.4 var(--font-ui,Inter,Arial,sans-serif);}"
+    },
+    {
+      "name": "Work index",
+      "kind": "nav",
+      "refersTo": "work-index",
+      "description": "A linked list of portfolio destinations overlaid on the home photograph.",
+      "html": "<nav class=\"ds-index\" aria-label=\"Work index\"><p>Work index</p><a href=\"#projects\">Projects</a><a href=\"#experience\">Career</a><a href=\"#skills\">Technical skills</a></nav>",
+      "css": ".ds-index{width:min(16.75rem,100%);background:var(--surface,#fffefa);color:var(--text,#171d22);box-shadow:var(--shadow-index,0 18px 38px -20px rgb(11 23 57 / 60%));}.ds-index p{margin:0;padding:.9rem 1rem .75rem;color:var(--muted,#505b62);font:600 .8rem/1.55 var(--font-ui,Inter,Arial,sans-serif);}.ds-index a{display:flex;min-height:2.75rem;align-items:center;padding:0 1rem;border-top:1px solid var(--index-rule,#dfe4f0);color:inherit;font:650 1rem/1.3 var(--font-title,\"Space Grotesk\",Arial,sans-serif);text-decoration:none;}.ds-index a:hover{background:var(--accent-soft,#e7ecfc);color:var(--accent-hover,#102d9f);}.ds-index a:focus-visible{outline:2px solid var(--accent,#193fcc);outline-offset:-3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The portfolio as an editorial index",
+    "overview": "The public portfolio uses generous paper margins, compact headings, and ruled rows. Cobalt leads visitors to actions, and a tightly cropped architectural image anchors the homepage.",
+    "keyCharacteristics": [
+      "Paper surfaces with charcoal text and cobalt actions.",
+      "Large, tightly spaced headings paired with legible body text.",
+      "Edge-aligned lists that let each item carry its own detail.",
+      "Brief feedback on controls and a static presentation under reduced motion."
+    ],
+    "rules": [],
+    "dos": [
+      "Do use a shared alignment line for section headings and their lists.",
+      "Do preserve visible keyboard focus on paper, cobalt, and image-adjacent links.",
+      "Do prefer short, descriptive text for destinations and actions."
+    ],
+    "donts": [
+      "Don't turn data labels into interactive chips.",
+      "Don't animate the presentation of essential copy."
+    ]
+  }
+}

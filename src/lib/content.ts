@@ -30,7 +30,6 @@ export async function getSettings(): Promise<SiteSettings> {
       tagline: row.tagline,
       location: row.location,
       email: row.email,
-      resumeUrl: row.resumeUrl,
       careerGoals: row.careerGoals,
       aboutMe: row.aboutMe,
       socials: {

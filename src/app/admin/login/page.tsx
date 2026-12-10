@@ -14,8 +14,8 @@ export default async function LoginPage({
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-md items-center px-5">
       <div className="w-full">
-        <h1 className="font-display text-3xl font-bold">
-          <span className="text-gradient">Admin</span> access
+        <h1 className="admin-title">
+          Admin access
         </h1>
         <p className="mt-2 text-sm text-[var(--color-muted)]">
           Sign in with the authorized Google account to manage your content.
@@ -23,7 +23,7 @@ export default async function LoginPage({
 
         <div className="card mt-6 space-y-4 p-6">
           {error && (
-            <p className="rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-300">
+            <p className="admin-feedback admin-feedback-error text-sm">
               That account isn&apos;t authorized for admin access.
             </p>
           )}
@@ -35,7 +35,7 @@ export default async function LoginPage({
           >
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-3 rounded-full border border-[var(--color-border)] bg-white px-6 py-3 text-sm font-semibold text-[#1f1f1f] transition-transform hover:scale-[1.02]"
+              className="button admin-secondary w-full"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
                 <path

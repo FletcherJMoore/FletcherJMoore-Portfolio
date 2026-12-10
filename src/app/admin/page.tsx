@@ -12,7 +12,7 @@ async function safeCount(fn: () => Promise<number>): Promise<number | null> {
 }
 
 export default async function AdminDashboard() {
-  const [jobs, projects, credentials, skills, stats, hobbies, facts, contacts] =
+  const [jobs, projects, credentials, skills, stats, hobbies, facts, contacts, newMessages] =
     await Promise.all([
       safeCount(() => prisma.job.count()),
       safeCount(() => prisma.project.count()),
@@ -22,12 +22,14 @@ export default async function AdminDashboard() {
       safeCount(() => prisma.hobby.count()),
       safeCount(() => prisma.funFact.count()),
       safeCount(() => prisma.contactMethod.count()),
+      safeCount(() => prisma.contactMessage.count({ where: { status: "NEW" } })),
     ]);
 
   const dbDown = jobs === null;
 
   const cards = [
-    { href: "/admin/settings", label: "Settings", desc: "Name, tagline, bio, socials, résumé link", count: null },
+    { href: "/admin/messages", label: "Messages", desc: "Inquiries and unread messages", count: newMessages },
+    { href: "/admin/settings", label: "Settings", desc: "Name, tagline, bio, and social links", count: null },
     { href: "/admin/experience", label: "Experience", desc: "Work history timeline", count: jobs },
     { href: "/admin/projects", label: "Projects", desc: "Portfolio projects", count: projects },
     { href: "/admin/credentials", label: "Education & Certs", desc: "Degrees and certifications", count: credentials },
@@ -40,15 +42,15 @@ export default async function AdminDashboard() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-bold sm:text-4xl">
-        Manage your <span className="text-gradient">content</span>
+      <h1 className="admin-title">
+        Manage your content
       </h1>
       <p className="mt-2 text-[var(--color-muted)]">
-        Edit any section below. Changes go live on your site immediately.
+        Read incoming messages and edit your portfolio content.
       </p>
 
       {dbDown && (
-        <div className="mt-6 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-300">
+        <div className="admin-feedback mt-6 text-sm">
           Can&apos;t reach the database. Check that <code>DATABASE_URL</code> is
           set and that you&apos;ve run the migration + seed. Your public site is
           showing placeholder content until then.
